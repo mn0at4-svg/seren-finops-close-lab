@@ -1,0 +1,7 @@
+* text=auto eol=lf
+demo/** -text
+replay/input/** -text
+*.png binary
+*.jpg binary
+*.pdf binary
+*.gz binary
