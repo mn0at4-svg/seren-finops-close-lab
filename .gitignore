@@ -1,0 +1,22 @@
+# Keep local development artifacts out of the portfolio
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.pbix
+*.pbit
+*.xlsx
+*.xlsm
+*.key
+*.pem
+*.pfx
+*.crt
+*.sqlite*
+*.db
+*.zip
+*.log
+[Pp]rivate/
+*.bak
