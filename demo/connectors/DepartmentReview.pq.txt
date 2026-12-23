@@ -1,0 +1,8 @@
+let
+    Source = Csv.Document(File.Contents("C:\AUREL\data\DepartmentReview.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Guard = if Table.IsEmpty(Headers) or List.AnyTrue(List.Transform(Headers[Evidence], each _ <> "SYNTHETIC_ONLY")) then error "Evidence mismatch" else Headers,
+    Nullable = Table.ReplaceValue(Guard, "", null, Replacer.ReplaceValue, Table.ColumnNames(Guard)),
+    Typed = Table.TransformColumnTypes(Nullable, {{"Evidence", type text}, {"MonthStart", type date}, {"Currency", type text}, {"Department", type text}, {"Scale", Int64.Type}, {"FocusRows", Int64.Type}, {"BilledMinor", Int64.Type}, {"EffectiveMinor", Int64.Type}, {"BudgetMinor", Int64.Type}, {"BilledMinusBudgetMinor", Int64.Type}, {"BudgetStatus", type text}}, "en-US")
+in
+    Typed

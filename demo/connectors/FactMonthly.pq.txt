@@ -1,0 +1,8 @@
+let
+    Source = Csv.Document(File.Contents("C:\AUREL\data\FactMonthly.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Guard = if Table.IsEmpty(Headers) or List.AnyTrue(List.Transform(Headers[Evidence], each _ <> "SYNTHETIC_ONLY")) then error "Evidence mismatch" else Headers,
+    Nullable = Table.ReplaceValue(Guard, "", null, Replacer.ReplaceValue, Table.ColumnNames(Guard)),
+    Typed = Table.TransformColumnTypes(Nullable, {{"Evidence", type text}, {"Provider", type text}, {"Scope", type text}, {"AccountAlias", type text}, {"MonthStart", type date}, {"Currency", type text}, {"PeriodCoverage", type text}, {"FocusRows", Int64.Type}, {"Scale", Int64.Type}, {"Billed", type text}, {"Effective", type text}, {"EffectiveMinusBilled", type text}, {"StandardCost", type text}, {"Credits", type text}, {"CreditBasis", type text}, {"Reference", type text}, {"ReferenceType", type text}, {"BilledMinusReference", type text}, {"Reconciliation", type text}, {"BilledCoverage", type text}, {"BilledMinor", Int64.Type}, {"EffectiveMinor", Int64.Type}, {"EffectiveMinusBilledMinor", Int64.Type}, {"CreditsMinor", Int64.Type}, {"ReferenceMinor", Int64.Type}, {"BilledMinusReferenceMinor", Int64.Type}}, "en-US")
+in
+    Typed

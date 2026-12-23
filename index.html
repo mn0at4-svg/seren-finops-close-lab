@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEREN | FinOps Close Lab · AUREL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#103a3b;background:#f8f7f1;font:17px/1.55 Arial,'Yu Gothic',sans-serif;border-top:5px solid #14786e}
+header,main,footer{width:min(1160px,92%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:92px;border-bottom:1px solid #cdd7cd}
+img{width:110px;display:block} button,a{font:inherit;cursor:pointer;border-radius:6px;font-weight:700;font-size:15px;border:1px solid #76928f;background:none;color:inherit;padding:10px 17px;text-decoration:none}a{background:#0a5b53;color:white;border:0;display:inline-block}button:hover{background:#e2ede7}a:hover{background:#093834}
+.k{font-size:12px;letter-spacing:.13em;font-weight:bold;text-transform:uppercase;color:#2c6861}
+main{padding:42px 0 24px}section{display:grid;grid-template-columns:1.08fr 1fr;gap:5%;align-items:center}
+h1{font:600 clamp(40px,4.6vw,68px)/1.06 Georgia,serif;margin:22px 0;color:#0b3233;letter-spacing:-.035em}
+:lang(ja) h1{font:700 clamp(34px,3.5vw,50px)/1.36 sans-serif;letter-spacing:-.04em}p{max-width:56ch}#desc{font-size:18px}
+#choice{display:flex;gap:6px;margin:24px 0 16px}button[aria-pressed=true]{background:#103a3b;color:white;border-color:#103a3b}
+figure{margin:0;padding:32px 32px 25px;background:#0b3436;color:white;border-radius:16px}figure .k{color:#9cd2c0}#rate{font:600 34px/1.4 Georgia,serif}
+.matrix{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;width:205px;max-width:94%;margin:24px auto}i{aspect-ratio:1;background:#9ddac3;border-radius:50%}i.miss{background:none;outline:2px solid #ffb865;outline-offset:2px}
+figcaption{font-size:14px;text-align:center;color:#c3ded6}.nums{border-top:1px solid #366263;margin:20px 0 0;padding-top:20px}.nums b{font-size:clamp(23px,2vw,32px)}#delta{color:#ffbd77}.nums div:last-child{text-align:right}
+.review{border-left:4px solid #bb6515;background:#f3ebda;padding:16px 20px;border-radius:0 6px 6px 0;min-height:110px}.review.ok{background:#e1efe7;border-color:#0b7663}.review p{margin:4px 0 0;font-size:16px}
+aside{margin-top:32px;padding:20px 0;border-block:1px solid #cdd7cd}aside p{margin:4px 0 0;color:#435c59;font-size:15px;max-width:72ch}
+footer{font-size:13px;color:#45615f;padding-bottom:26px}
+@media(max-width:840px){section{grid-template-columns:1fr;gap:18px}main{padding-top:24px}header{height:78px}header img{width:87px}header .k{font-size:10px;letter-spacing:.06em}aside.row,footer{align-items:flex-start;flex-direction:column}button{padding:9px 12px}figure{padding:24px 18px}.nums b{font-size:22px}#choice button{flex:1;font-size:14px}h1{font-size:42px}#rate{font-size:29px}}
+</style></head>
+<body>
+<header><div class="row"><img src="brand/seren.png" alt="SEREN"><span class="k">FinOps Close Lab</span></div><button id="lang">日本語</button></header>
+<main><section>
+<div><div class="k" id="eyebrow"></div><h1 id="title"></h1>
+<p id="desc"></p>
+<div id="choice"><button id="omit"></button><button id="restore"></button></div>
+<div class="review" id="review" aria-live="polite"><b id="status"></b><p id="action"></p></div>
+</div>
+<figure><div class="row"><div class="k" id="expected"></div><div id="rate"></div></div>
+<div class="matrix" aria-hidden="true" id="matrix"></div><figcaption id="legend"></figcaption>
+<div class="row nums"><div><div id="bill" class="k"></div><b id="amount"></b></div><div><div id="prior" class="k"></div><b id="delta"></b></div></div>
+</figure></section>
+<aside class="row"><div><b id="more"></b><p id="about"></p></div><a href="demo/START.html" id="go"></a></aside>
+</main><footer><span>Atsushi Mano · SEREN Co., Ltd.</span><span id="note"></span></footer>
+<script>
+const el=id=>document.getElementById(id);
+let ja=false, restored=false;
+function draw(){
+ const t=(en,jp)=>ja?jp:en, put=(id,en,jp)=>el(id).textContent=t(en,jp);
+ document.documentElement.lang=t('en','ja');
+ put('lang','日本語','English');
+ put('eyebrow','AUREL Engineering Group  /  Synthetic case','AUREL Engineering Group  /  合成データの事例');
+ put('title','Every pair matched. Did costs really fall?','照合はすべて一致。クラウド費用は本当に減ったのか？');
+ put('desc','The October 2026 bill was $245,199.92. Compare two November views by restoring one missing Azure delivery.','2026年10月の請求額は245,199.92ドル。11月分で欠けたAzureの明細991行を復元し、前月比がどう変わるかを確認できます。');
+ put('omit','Omit 991 lines','991行を除外');put('restore','Restore delivery','明細を復元');
+ el('omit').setAttribute('aria-pressed',!restored);el('restore').setAttribute('aria-pressed',restored);
+ put('expected','36 months · expected groups','36か月分の予定数と一致数');
+ el('rate').textContent=(restored?'144':'143')+' / 144';
+ el('matrix').innerHTML='<i></i>'.repeat(143)+'<i class="'+(restored?'':'miss')+'"></i>';
+ put('legend','One dot per expected invoice group · USD and JPY','1点が照合予定の1組を表します（ドル・円）');
+ put('bill','November 2026 · USD','2026年11月 · USD');put('prior','vs. October','10月比');
+ const oct=24519992, nov=15723474+(restored?8988264:0);
+ el('amount').textContent=(nov/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+ el('delta').textContent=(restored?'+':'')+((nov/oct-1)*100).toFixed(2)+'%';
+ el('review').classList.toggle('ok',restored);
+ if(restored){
+ put('status','144 of 144 matched. Costs rose by $1,917.46.','144組すべてが一致。前月比は1,917.46ドル増。');
+ put('action','The restored delivery reverses the trend. Use the complete USD total for the forecast review.','不足分を戻すと増減の方向が逆転します。予測の見直しには復元後のドル建て合計を使います。');
+ } else {
+ put('status','143 of 143 pairs matched. Hold the savings claim.','届いた143組は一致。削減の判断は保留。');
+ put('action','The invoice list calls for 144 groups. One Azure group worth $89,882.64 has no matching charge lines.','照合予定は144組。Azureの請求額89,882.64ドルに対応する明細が欠けています。');
+ }
+ put('more','Explore all 36 months in four workflows','4つの業務を36か月分のデータで確認');
+ put('about','The dashboard always opens the intact scenario. Choose a month, then open cloud detail to inspect the invoices.','ダッシュボードは完全なシナリオで開きます。日本語に切り替え、月を選んでクラウド明細をご覧ください。');
+ put('go','Open dashboard →','ダッシュボードを開く →');
+ put('note','Fictional company · Simulated inputs · USD and JPY kept separate','架空企業の合成データ · 米ドルと日本円は通貨別に集計');
+}
+el('lang').onclick=()=>{ja=!ja;draw()};el('omit').onclick=()=>{restored=false;draw()};el('restore').onclick=()=>{restored=true;draw()};draw();
+</script></body></html>

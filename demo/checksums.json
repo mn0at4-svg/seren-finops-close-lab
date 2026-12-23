@@ -1,0 +1,18 @@
+{
+  "README.md": "57430f62ea5f621276ebcf534604b9fb9216929f5c8348e833ce3f466503f762",
+  "SEREN_AUREL_9E.html": "0e78bc2a36766c5298cd346d73d5f1c3273df878b4d2986ff3e398894e0de82b",
+  "START.html": "a33649c3a554f442fbbfec5d0411f167194ddf1418df4839617fdd05e3671b89",
+  "START_JA.md": "1274346bea06a4e79db4e3a82ae67b4c3f924eb012ef26e719aab9e79d42faa4",
+  "connectors/DepartmentReview.pq.txt": "22dd3ee03a5151e469ce8846cbaa5d3948fca196bfcfc5c925daa1c9647d24ec",
+  "connectors/FactMonthly.pq.txt": "f1554277fbffd5f2ba1f2a84eaabd81b9a2854f456e4612ca0471736b74e8fc8",
+  "connectors/Measures.dax.txt": "791f3c0f2d220d52818bb151629af87213017aff27cd4a5e357a2ef16ca537e0",
+  "connectors/Portfolio.pq.txt": "0b51cb8b3a34f2293687cf4990a111b9740bbcaee760b2afffb45d74748d490b",
+  "connectors/SourceStatus.pq.txt": "9810d6e0ff9bbf0526b570dad2810638c94496e763f2f7235e93c26a365bc5c6",
+  "data/DepartmentReview.csv": "a5595cf37faeab178ba5b00498a145f154f1f591d90c76e3c81e98cea584a857",
+  "data/FactMonthly.csv": "d6b1b6505f4a22134d621479e050d518bdae7c04a0e707177870280eff8634bf",
+  "data/Portfolio.csv": "d32444165b02fddd1bf9ccef4acf12a8faf00b7c0c5bfde87069b710f21545be",
+  "data/ServiceEvidence.csv": "6e3de297ecd3ccfb5b822d7a3f68785496af362bb66d1e6bc84e35d98ffba5d5",
+  "data/SourceStatus.csv": "d4c62d516854bdee325955022dcc82c5cd5f280fb9df38567cb25292ea638114",
+  "tools/rebuild.py": "3c16c7fbcdbc4c43c78d906e47d3a2a68c37d08d7682371f77bb23129c1309e2",
+  "tools/verify.py": "b10277ab616d9a52f4e176caa33ea8803015184517d3436171c16914a23355ce"
+}

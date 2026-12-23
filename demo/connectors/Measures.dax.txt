@@ -1,0 +1,66 @@
+// Power BI Desktop. Create one measure per block in Portfolio.
+// Use Portfolio[Currency] and Portfolio[MonthStart] for this page.
+// No currency selection or a mixed selection returns a blank amount.
+
+Billed =
+IF (
+    HASONEVALUE ( Portfolio[Currency] ) && HASONEVALUE ( Portfolio[Scale] ),
+    DIVIDE ( SUM ( Portfolio[BilledMinor] ), POWER ( 10, SELECTEDVALUE ( Portfolio[Scale] ) ) )
+)
+
+Effective =
+IF (
+    HASONEVALUE ( Portfolio[Currency] ) && HASONEVALUE ( Portfolio[Scale] ),
+    DIVIDE ( SUM ( Portfolio[EffectiveMinor] ), POWER ( 10, SELECTEDVALUE ( Portfolio[Scale] ) ) )
+)
+
+Department Budget =
+IF (
+    HASONEVALUE ( Portfolio[Currency] ) && HASONEVALUE ( Portfolio[Scale] ),
+    DIVIDE ( SUM ( Portfolio[BudgetMinor] ), POWER ( 10, SELECTEDVALUE ( Portfolio[Scale] ) ) )
+)
+
+Budget Variance =
+IF (
+    HASONEVALUE ( Portfolio[Currency] ) && HASONEVALUE ( Portfolio[Scale] ),
+    DIVIDE ( SUM ( Portfolio[BilledMinusBudgetMinor] ), POWER ( 10, SELECTEDVALUE ( Portfolio[Scale] ) ) )
+)
+
+Budget Variance Pct =
+DIVIDE ( [Budget Variance], [Department Budget] )
+
+Invoice Match Rate =
+DIVIDE ( SUM ( Portfolio[MatchedGroups] ), SUM ( Portfolio[ProviderGroups] ) )
+
+Included Credits =
+IF (
+    HASONEVALUE ( Portfolio[Currency] ) && HASONEVALUE ( Portfolio[Scale] ),
+    DIVIDE ( SUM ( Portfolio[CreditsMinor] ), POWER ( 10, SELECTEDVALUE ( Portfolio[Scale] ) ) )
+)
+
+Unallocated =
+IF (
+    HASONEVALUE ( Portfolio[Currency] ) && HASONEVALUE ( Portfolio[Scale] ),
+    DIVIDE ( SUM ( Portfolio[UnallocatedMinor] ), POWER ( 10, SELECTEDVALUE ( Portfolio[Scale] ) ) )
+)
+
+// Optional separate provider page. Place the following measures in FactMonthly.
+// Use only FactMonthly dimensions on this page. Format ratio measures as percentages.
+
+Provider Billed =
+IF (
+    HASONEVALUE ( FactMonthly[Currency] ) && HASONEVALUE ( FactMonthly[Scale] ),
+    DIVIDE ( SUM ( FactMonthly[BilledMinor] ), POWER ( 10, SELECTEDVALUE ( FactMonthly[Scale] ) ) )
+)
+
+Provider Effective =
+IF (
+    HASONEVALUE ( FactMonthly[Currency] ) && HASONEVALUE ( FactMonthly[Scale] ),
+    DIVIDE ( SUM ( FactMonthly[EffectiveMinor] ), POWER ( 10, SELECTEDVALUE ( FactMonthly[Scale] ) ) )
+)
+
+Unmatched Invoice Groups =
+IF (
+    COUNTROWS ( FactMonthly ) > 0,
+    SUMX ( FactMonthly, IF ( FactMonthly[Reconciliation] = "MATCHED_IN_SCOPE" && NOT ISBLANK ( FactMonthly[BilledMinusReferenceMinor] ) && FactMonthly[BilledMinusReferenceMinor] = 0, 0, 1 ) )
+)
