@@ -1,7 +1,24 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEREN | FinOps Close Lab · AUREL</title>
+<title>143 matched. 144 expected. | SEREN FinOps Close Lab</title>
+<meta name="description" content="Would you lower the forecast? Restore 991 missing Azure charge lines in a synthetic FinOps case and see a 35.87% drop turn into a 0.78% increase.">
+<link rel="canonical" href="https://mn0at4-svg.github.io/seren-finops-close-lab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SEREN FinOps Close Lab">
+<meta property="og:title" content="143 matched. 144 expected. | SEREN FinOps Close Lab">
+<meta property="og:description" content="Would you lower the forecast? Restore 991 missing Azure charge lines in a synthetic FinOps case and see a 35.87% drop turn into a 0.78% increase.">
+<meta property="og:url" content="https://mn0at4-svg.github.io/seren-finops-close-lab/">
+<meta property="og:image" content="https://mn0at4-svg.github.io/seren-finops-close-lab/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="143 matched. 144 expected. Where did $89,882.64 go? One of 144 invoice groups has no matching charge lines.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="143 matched. 144 expected. | SEREN FinOps Close Lab">
+<meta name="twitter:description" content="Would you lower the forecast? Restore 991 missing Azure charge lines in a synthetic FinOps case and see a 35.87% drop turn into a 0.78% increase.">
+<meta name="twitter:image" content="https://mn0at4-svg.github.io/seren-finops-close-lab/social-preview.png">
+<meta name="twitter:image:alt" content="143 matched. 144 expected. Where did $89,882.64 go? One of 144 invoice groups has no matching charge lines.">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#103a3b;background:#f8f7f1;font:17px/1.55 Arial,'Yu Gothic',sans-serif;border-top:5px solid #14786e}
 header,main,footer{width:min(1160px,92%);margin:auto}
@@ -19,6 +36,19 @@ figcaption{font-size:14px;text-align:center;color:#c3ded6}.nums{border-top:1px s
 aside{margin-top:32px;padding:20px 0;border-block:1px solid #cdd7cd}aside p{margin:4px 0 0;color:#435c59;font-size:15px;max-width:72ch}
 footer{font-size:13px;color:#45615f;padding-bottom:26px}
 @media(max-width:840px){section{grid-template-columns:1fr;gap:18px}main{padding-top:24px}header{height:78px}header img{width:87px}header .k{font-size:10px;letter-spacing:.06em}aside.row,footer{align-items:flex-start;flex-direction:column}button{padding:9px 12px}figure{padding:24px 18px}.nums b{font-size:22px}#choice button{flex:1;font-size:14px}h1{font-size:42px}#rate{font-size:29px}}
+#go,#rate,#lang{flex-shrink:0;white-space:nowrap}
+:lang(ja) h1{line-break:strict;text-wrap:balance;max-width:11.2em}h1{text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding:14px 0 0}
+nav a{background:none;color:#155d54;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:7px 0}
+nav a:hover{color:#103a3b;background:none;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #a5530b;outline-offset:4px}
+@media(max-width:450px){header .row{gap:8px}header img{width:74px}
+figure .k{font-size:10px;letter-spacing:.06em}#rate{font-size:25px}
+h1{font-size:clamp(34px,9vw,40px)}:lang(ja) h1{font-size:clamp(24px,6.7vw,30px)}
+nav{gap:3px 20px}nav a{font-size:13px}
+#desc{font-size:16px}#lang{font-size:14px}#choice button{padding:10px 4px}
+}
+@media(max-width:360px){header .k{max-width:9ch}#rate{font-size:22px}.nums b{font-size:20px}}
 </style></head>
 <body>
 <header><div class="row"><img src="brand/seren.png" alt="SEREN"><span class="k">FinOps Close Lab</span></div><button id="lang">日本語</button></header>
@@ -33,20 +63,32 @@ footer{font-size:13px;color:#45615f;padding-bottom:26px}
 <div class="row nums"><div><div id="bill" class="k"></div><b id="amount"></b></div><div><div id="prior" class="k"></div><b id="delta"></b></div></div>
 </figure></section>
 <aside class="row"><div><b id="more"></b><p id="about"></p></div><a href="demo/START.html" id="go"></a></aside>
+<nav>
+<a id="caseStudy" href="docs/case-study/SEREN_Case_Study_EN.pdf">Executive case study (PDF)</a>
+<a id="diagram" href="docs/architecture/system-en.png">System architecture</a>
+<a id="source" href="https://github.com/mn0at4-svg/seren-finops-close-lab">View source on GitHub</a>
+</nav>
 </main><footer><span>Atsushi Mano · SEREN Co., Ltd.</span><span id="note"></span></footer>
 <script>
 const el=id=>document.getElementById(id);
-let ja=false, restored=false;
+let ja=location.hash==='#ja', restored=false;
 function draw(){
  const t=(en,jp)=>ja?jp:en, put=(id,en,jp)=>el(id).textContent=t(en,jp);
  document.documentElement.lang=t('en','ja');
  put('lang','日本語','English');
+ el('lang').lang=t('ja','en');
+ el('caseStudy').href='docs/case-study/SEREN_Case_Study_'+t('EN','JA')+'.pdf';
+ el('diagram').href='docs/architecture/system-'+t('en','ja')+'.png';
+ el('source').href='https://github.com/mn0at4-svg/seren-finops-close-lab'+t('','/blob/main/README.ja.md');
+ put('caseStudy','Executive case study (PDF)','経営向けケーススタディ（PDF）');
+ put('diagram','System architecture','システム構成図');
+ put('source','View source on GitHub','GitHubで詳細を見る');
  put('eyebrow','AUREL Engineering Group  /  Synthetic case','AUREL Engineering Group  /  合成データの事例');
- put('title','Every pair matched. Did costs really fall?','照合はすべて一致。クラウド費用は本当に減ったのか？');
+ put('title','Every pair matched. Did costs really fall?','届いた明細は全件一致。費用は本当に減った？');
  put('desc','The October 2026 bill was $245,199.92. Compare two November views by restoring one missing Azure delivery.','2026年10月の請求額は245,199.92ドル。11月分で欠けたAzureの明細991行を復元し、前月比がどう変わるかを確認できます。');
  put('omit','Omit 991 lines','991行を除外');put('restore','Restore delivery','明細を復元');
  el('omit').setAttribute('aria-pressed',!restored);el('restore').setAttribute('aria-pressed',restored);
- put('expected','36 months · expected groups','36か月分の予定数と一致数');
+ put('expected','36 months · expected groups','36か月の照合結果');
  el('rate').textContent=(restored?'144':'143')+' / 144';
  el('matrix').innerHTML='<i></i>'.repeat(143)+'<i class="'+(restored?'':'miss')+'"></i>';
  put('legend','One dot per expected invoice group · USD and JPY','1点が照合予定の1組を表します（ドル・円）');
@@ -63,9 +105,17 @@ function draw(){
  put('action','The invoice list calls for 144 groups. One Azure group worth $89,882.64 has no matching charge lines.','照合予定は144組。Azureの請求額89,882.64ドルに対応する明細が欠けています。');
  }
  put('more','Explore all 36 months in four workflows','4つの業務を36か月分のデータで確認');
- put('about','The dashboard always opens the intact scenario. Choose a month, then open cloud detail to inspect the invoices.','ダッシュボードは完全なシナリオで開きます。日本語に切り替え、月を選んでクラウド明細をご覧ください。');
+ put('about','The dashboard always includes the restored charges. Choose a month, then open cloud detail to inspect the invoices.','ダッシュボードには復元後の全明細を反映しています。日本語に切り替え、月を選んでクラウド明細をご覧ください。');
  put('go','Open dashboard →','ダッシュボードを開く →');
  put('note','Fictional company · Simulated inputs · USD and JPY kept separate','架空企業の合成データ · 米ドルと日本円は通貨別に集計');
 }
-el('lang').onclick=()=>{ja=!ja;draw()};el('omit').onclick=()=>{restored=false;draw()};el('restore').onclick=()=>{restored=true;draw()};draw();
+window.addEventListener('hashchange',()=>{ja=location.hash==='#ja';draw()});
+el('lang').onclick=()=>{
+ ja=!ja;
+ if (location.protocol==='https:' || location.protocol==='http:') {
+   history.replaceState(null,'',location.pathname+location.search+(ja?'#ja':''));
+ }
+ draw();
+};
+el('omit').onclick=()=>{restored=false;draw()};el('restore').onclick=()=>{restored=true;draw()};draw();
 </script></body></html>
